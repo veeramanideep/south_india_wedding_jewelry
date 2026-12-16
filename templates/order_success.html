@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed — Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="surface-card p-4 p-md-5 text-center border-2 border-success-subtle">
+          <div class="benefit-icon mx-auto mb-3 bg-success"><i class="bi bi-check-lg"></i></div>
+          <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 mb-2">
+            Order Confirmed
+          </span>
+          <h2 class="mb-2">Thank You for Your Order, {{ order.customer_name }}!</h2>
+          <p class="text-muted mb-4">
+            Your bridal jewellery order has been saved to Amazon DynamoDB. Your shopping cart has been cleared
+            {% if order.coupon_code %} and coupon <strong>{{ order.coupon_code }}</strong> has been marked as used{% endif %}.
+          </p>
+
+          <div class="surface-cream p-4 text-start mb-4">
+            <div class="row g-3 small">
+              <div class="col-sm-6">
+                <div class="text-muted">Order Reference</div>
+                <div class="fw-bold fs-6">{{ order.order_id }}</div>
+              </div>
+              <div class="col-sm-6">
+                <div class="text-muted">Order Status</div>
+                <div><span class="badge bg-warning text-dark">{{ order.status }}</span></div>
+              </div>
+              <div class="col-sm-6">
+                <div class="text-muted">Phone Number</div>
+                <div class="fw-semibold">{{ order.phone }}</div>
+              </div>
+              <div class="col-sm-6">
+                <div class="text-muted">Order Date</div>
+                <div class="fw-semibold">{{ order.created_at[:19].replace('T', ' ') }} UTC</div>
+              </div>
+              <div class="col-12">
+                <div class="text-muted">Delivery Address</div>
+                <div class="fw-semibold">{{ order.address }}</div>
+              </div>
+            </div>
+          </div>
+
+          <h5 class="text-start mb-3">Ordered Jewellery</h5>
+          <div class="table-responsive mb-4">
+            <table class="table align-middle text-start">
+              <thead class="table-light">
+                <tr>
+                  <th>Jewellery Item</th>
+                  <th>Qty</th>
+                  <th class="text-end">Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in order.get('items', []) %}
+                  <tr>
+                    <td>
+                      <div class="fw-semibold">{{ item.name }}</div>
+                      <small class="text-muted">{{ item.category }} &bull; {{ item.product_id }}</small>
+                    </td>
+                    <td>{{ item.quantity }}</td>
+                    <td class="text-end fw-semibold">{{ item.line_total | inr }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2" class="text-end text-muted">Subtotal</td>
+                  <td class="text-end">{{ order.subtotal | inr }}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" class="text-end text-success">
+                    Discount {% if order.coupon_code %}({{ order.coupon_code }}){% endif %}
+                  </td>
+                  <td class="text-end text-success">-{{ order.discount | inr }}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" class="text-end fw-bold fs-5">Final Payable Total</td>
+                  <td class="text-end fw-bold fs-5" style="color: var(--maroon);">{{ order.total | inr }}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="{{ url_for('dashboard') }}" class="btn btn-maroon px-4">Go to User Dashboard</a>
+            <a href="{{ url_for('collections') }}" class="btn btn-outline-maroon px-4">Continue Exploring</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

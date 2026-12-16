@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Login — Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <div class="surface-card p-4 p-md-5">
+          <div class="text-center mb-4">
+            <span class="brand-crest mx-auto mb-3">SA</span>
+            <h2 class="h3 mb-1">Customer Sign In</h2>
+            <p class="text-muted small">Access your saved wishlist, cart, orders, and BRIDE10 coupon.</p>
+          </div>
+
+          <form method="POST" action="{{ url_for('login', next=request.args.get('next', '')) }}">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label fw-semibold">Email Address</label>
+              <input type="email" id="loginEmail" name="email" value="{{ form_email }}" class="form-control form-control-lg" placeholder="bride@example.com" required>
+            </div>
+            <div class="mb-4">
+              <label for="loginPassword" class="form-label fw-semibold">Password</label>
+              <input type="password" id="loginPassword" name="password" class="form-control form-control-lg" placeholder="Enter your password" required>
+            </div>
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-maroon btn-lg">Sign In</button>
+            </div>
+          </form>
+
+          <hr class="my-4">
+          <div class="text-center small">
+            New to Sri Anandha Jewellers?
+            <a href="{{ url_for('register') }}" class="fw-bold">Create a Bridal Account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

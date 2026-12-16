@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#64151f"/>
+      <stop offset="65%" stop-color="#2c0b0f"/>
+      <stop offset="100%" stop-color="#170607"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0ad"/>
+      <stop offset="45%" stop-color="#d4a02e"/>
+      <stop offset="100%" stop-color="#855a10"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff6b81"/>
+      <stop offset="55%" stop-color="#a30b24"/>
+      <stop offset="100%" stop-color="#4e020e"/>
+    </radialGradient>
+    <radialGradient id="emerald" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#6ce89f"/>
+      <stop offset="55%" stop-color="#0d7a3c"/>
+      <stop offset="100%" stop-color="#043f1d"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="400" r="335" fill="none" stroke="#d4a02e" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Karugamani Black Bead & 22K Gold Traditional Chain -->
+  <path d="M235,140 C220,420 285,595 400,615 C515,595 580,420 565,140" fill="none" stroke="url(#gold)" stroke-width="10"/>
+  <g fill="#191919" stroke="#d4a02e" stroke-width="2">
+    <circle cx="236" cy="210" r="11"/><circle cx="242" cy="285" r="11"/><circle cx="256" cy="360" r="11"/>
+    <circle cx="280" cy="435" r="11"/><circle cx="316" cy="505" r="11"/><circle cx="358" cy="562" r="11"/>
+    <circle cx="564" cy="210" r="11"/><circle cx="558" cy="285" r="11"/><circle cx="544" cy="360" r="11"/>
+    <circle cx="520" cy="435" r="11"/><circle cx="484" cy="505" r="11"/><circle cx="442" cy="562" r="11"/>
+  </g>
+  <circle cx="400" cy="615" r="44" fill="url(#gold)" stroke="#684308" stroke-width="4"/>
+  <circle cx="400" cy="615" r="18" fill="url(#ruby)" stroke="#fff0ad" stroke-width="2.5"/>
+</svg>

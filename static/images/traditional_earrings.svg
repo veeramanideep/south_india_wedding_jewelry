@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#5d131d"/>
+      <stop offset="68%" stop-color="#2a0a0e"/>
+      <stop offset="100%" stop-color="#170607"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffeba3"/>
+      <stop offset="50%" stop-color="#d4a02e"/>
+      <stop offset="100%" stop-color="#875c12"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff6578"/>
+      <stop offset="60%" stop-color="#9b0922"/>
+      <stop offset="100%" stop-color="#4e030f"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <!-- Left Jimikki Kammal & Maatal -->
+  <g transform="translate(260, 250)">
+    <path d="M-20,-75 Q-110,-45 -135,55" fill="none" stroke="url(#gold)" stroke-width="6"/>
+    <circle cx="-135" cy="55" r="9" fill="#fdf5e6"/>
+    <circle cx="-85" cy="-15" r="7" fill="#fdf5e6"/><circle cx="-112" cy="18" r="7" fill="#fdf5e6"/>
+    <!-- Lotus Stud -->
+    <circle cx="0" cy="0" r="42" fill="url(#gold)" stroke="#684308" stroke-width="3"/>
+    <circle cx="0" cy="0" r="18" fill="url(#ruby)" stroke="#f7dc84" stroke-width="2.5"/>
+    <!-- Bell Dome -->
+    <path d="M-56,125 C-50,50 50,50 56,125 Z" fill="url(#gold)" stroke="#684308" stroke-width="3.5"/>
+    <line x1="-45" y1="100" x2="45" y2="100" stroke="#7c520d" stroke-width="3"/>
+    <!-- Pearl Drops -->
+    <g fill="#fdf5e6" stroke="#c9b89e" stroke-width="1.5">
+      <circle cx="-48" cy="142" r="9"/><circle cx="-24" cy="150" r="9"/><circle cx="0" cy="154" r="10"/>
+      <circle cx="24" cy="150" r="9"/><circle cx="48" cy="142" r="9"/>
+    </g>
+  </g>
+  <!-- Right Jimikki Kammal & Maatal -->
+  <g transform="translate(540, 250)">
+    <path d="M20,-75 Q110,-45 135,55" fill="none" stroke="url(#gold)" stroke-width="6"/>
+    <circle cx="135" cy="55" r="9" fill="#fdf5e6"/>
+    <circle cx="85" cy="-15" r="7" fill="#fdf5e6"/><circle cx="112" cy="18" r="7" fill="#fdf5e6"/>
+    <circle cx="0" cy="0" r="42" fill="url(#gold)" stroke="#684308" stroke-width="3"/>
+    <circle cx="0" cy="0" r="18" fill="url(#ruby)" stroke="#f7dc84" stroke-width="2.5"/>
+    <path d="M-56,125 C-50,50 50,50 56,125 Z" fill="url(#gold)" stroke="#684308" stroke-width="3.5"/>
+    <line x1="-45" y1="100" x2="45" y2="100" stroke="#7c520d" stroke-width="3"/>
+    <g fill="#fdf5e6" stroke="#c9b89e" stroke-width="1.5">
+      <circle cx="-48" cy="142" r="9"/><circle cx="-24" cy="150" r="9"/><circle cx="0" cy="154" r="10"/>
+      <circle cx="24" cy="150" r="9"/><circle cx="48" cy="142" r="9"/>
+    </g>
+  </g>
+</svg>

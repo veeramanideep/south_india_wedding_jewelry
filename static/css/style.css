@@ -1,0 +1,557 @@
+/* ==========================================================================
+   Sri Anandha Jewellers — South Indian Wedding Jewellery Stylesheet
+   Palette: Cream (#FDF8F0), Maroon (#6B0F1A), Dark Brown (#361D14), Gold (#C99A2E)
+   ========================================================================== */
+
+:root {
+  --cream-bg: #fdf8f0;
+  --cream-soft: #faf0df;
+  --cream-border: #ead9ba;
+  --maroon: #6b0f1a;
+  --maroon-light: #891826;
+  --maroon-dark: #490911;
+  --brown-dark: #361d14;
+  --brown-deep: #22110b;
+  --brown-muted: #6c4f42;
+  --gold: #c99a2e;
+  --gold-bright: #e3bc58;
+  --gold-pale: #f7e9c6;
+  --shadow-soft: 0 10px 30px rgba(54, 29, 20, 0.08);
+  --shadow-hover: 0 18px 40px rgba(107, 15, 26, 0.16);
+}
+
+body {
+  background-color: var(--cream-bg);
+  color: var(--brown-dark);
+  font-family: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, .font-serif {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  color: var(--brown-dark);
+}
+
+a {
+  color: var(--maroon);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--gold);
+}
+
+/* Top Announcement Strip */
+.announcement-bar {
+  background: linear-gradient(90deg, var(--brown-deep), var(--maroon-dark), var(--brown-deep));
+  color: var(--gold-pale);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(201, 154, 46, 0.35);
+}
+
+.announcement-bar strong {
+  color: var(--gold-bright);
+}
+
+/* Navbar */
+.saj-navbar {
+  background-color: var(--cream-bg);
+  border-bottom: 2px solid var(--cream-border);
+  box-shadow: 0 4px 18px rgba(54, 29, 20, 0.06);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-crest {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--maroon), var(--brown-deep));
+  border: 2px solid var(--gold);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 12px rgba(107, 15, 26, 0.25);
+}
+
+.brand-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--maroon);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.brand-subtitle {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--brown-muted);
+  display: block;
+}
+
+.saj-navbar .nav-link {
+  color: var(--brown-dark);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.saj-navbar .nav-link:hover,
+.saj-navbar .nav-link.active {
+  color: var(--maroon);
+  background-color: var(--cream-soft);
+}
+
+.nav-badge-gold {
+  background-color: var(--maroon);
+  color: var(--gold-pale);
+  font-size: 0.72rem;
+  border: 1px solid var(--gold);
+}
+
+/* Buttons */
+.btn-maroon {
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+  color: #fff8eb;
+  border: 1px solid var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: all 0.28s ease;
+}
+
+.btn-maroon:hover,
+.btn-maroon:focus {
+  background: linear-gradient(135deg, var(--maroon-light), var(--maroon));
+  color: var(--gold-pale);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(107, 15, 26, 0.28);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--brown-deep);
+  border: 1px solid #a87d1c;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: all 0.28s ease;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background: linear-gradient(135deg, #ecc96b, var(--gold-bright));
+  color: var(--brown-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(201, 154, 46, 0.35);
+}
+
+.btn-outline-maroon {
+  color: var(--maroon);
+  border: 1.5px solid var(--maroon);
+  background: transparent;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn-outline-maroon:hover {
+  background-color: var(--maroon);
+  color: #fff8eb;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  background: linear-gradient(115deg, rgba(34, 17, 11, 0.94) 0%, rgba(107, 15, 26, 0.86) 52%, rgba(34, 17, 11, 0.65) 100%);
+  color: #fff9ef;
+  border-bottom: 4px solid var(--gold);
+  overflow: hidden;
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border: 1px solid rgba(227, 188, 88, 0.6);
+  border-radius: 999px;
+  color: var(--gold-bright);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(34, 17, 11, 0.55);
+}
+
+.hero-title {
+  color: #fff8eb;
+  font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.hero-title span {
+  color: var(--gold-bright);
+}
+
+.hero-frame {
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  background-color: var(--brown-deep);
+}
+
+.hero-frame img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.hero-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* Decorative Section Divider */
+.section-heading {
+  position: relative;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-heading .eyebrow {
+  color: var(--maroon);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  color: var(--brown-dark);
+  margin-top: 0.35rem;
+}
+
+.gold-divider {
+  width: 90px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--maroon), var(--gold), transparent);
+  margin: 0.75rem auto 0;
+}
+
+/* Jewellery Product Cards */
+.jewelry-card {
+  background-color: #ffffff;
+  border: 1px solid var(--cream-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.jewelry-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--gold);
+}
+
+.jewelry-img-wrap {
+  position: relative;
+  background: radial-gradient(circle at center, #4c1118 0%, #24110b 100%);
+  height: 250px;
+  overflow: hidden;
+}
+
+.jewelry-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.jewelry-card:hover .jewelry-img-wrap img {
+  transform: scale(1.07);
+}
+
+.category-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(34, 17, 11, 0.85);
+  color: var(--gold-bright);
+  border: 1px solid rgba(227, 188, 88, 0.5);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.stock-pill {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.category-filter-pill {
+  background-color: var(--cream-soft);
+  color: var(--brown-dark);
+  border: 1px solid var(--cream-border);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.category-filter-pill:hover {
+  border-color: var(--gold);
+  background-color: var(--gold-pale);
+  color: var(--maroon);
+}
+
+.category-filter-pill.active {
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+  color: var(--gold-pale);
+  border-color: var(--gold);
+}
+
+.price-tag {
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+/* Category Spotlight Cards */
+.category-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.5px solid var(--cream-border);
+  background: var(--brown-deep);
+  height: 220px;
+  display: block;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.75;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-hover);
+}
+
+.category-card:hover img {
+  transform: scale(1.08);
+  opacity: 0.88;
+}
+
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(34, 17, 11, 0.1) 20%, rgba(34, 17, 11, 0.92) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.15rem;
+}
+
+.category-overlay h5 {
+  color: var(--gold-bright);
+  margin-bottom: 0.15rem;
+}
+
+.category-overlay p {
+  color: #f8ebd2;
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+/* Quiz Promotional Banner */
+.quiz-promo-banner {
+  background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 55%, var(--brown-deep) 100%);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  color: #fff7e6;
+  box-shadow: 0 18px 42px rgba(73, 9, 17, 0.25);
+}
+
+.quiz-promo-banner h2 {
+  color: var(--gold-bright);
+}
+
+.coupon-ticket {
+  background: linear-gradient(135deg, #fff8e7, #f5e1b0);
+  color: var(--brown-deep);
+  border: 2px dashed var(--maroon);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 10px 26px rgba(34, 17, 11, 0.18);
+}
+
+.coupon-code-badge {
+  display: inline-block;
+  background-color: var(--maroon);
+  color: var(--gold-bright);
+  border: 1.5px solid var(--gold);
+  padding: 0.35rem 1rem;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Heritage Panel & Cards */
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid var(--cream-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.surface-cream {
+  background-color: var(--cream-soft);
+  border: 1px solid var(--cream-border);
+  border-radius: 14px;
+}
+
+.benefit-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--maroon), var(--brown-deep));
+  border: 2px solid var(--gold);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 0.9rem;
+}
+
+/* Quiz Question Cards */
+.quiz-question-card {
+  background: #ffffff;
+  border: 1px solid var(--cream-border);
+  border-left: 5px solid var(--maroon);
+  border-radius: 12px;
+  padding: 1.35rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.quiz-option-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--cream-border);
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: var(--cream-bg);
+  transition: all 0.2s ease;
+}
+
+.quiz-option-label:hover {
+  border-color: var(--gold);
+  background-color: var(--gold-pale);
+}
+
+.quiz-option-input:checked + .quiz-option-text {
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.quiz-option-label:has(.quiz-option-input:checked) {
+  border-color: var(--maroon);
+  background-color: #fbf0da;
+  box-shadow: 0 0 0 2px rgba(107, 15, 26, 0.12);
+}
+
+/* Dashboard Stat Cards */
+.stat-card {
+  background: linear-gradient(145deg, #ffffff, var(--cream-soft));
+  border: 1px solid var(--cream-border);
+  border-top: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-soft);
+  height: 100%;
+}
+
+.stat-value {
+  font-family: "Playfair Display", serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+/* Footer */
+.saj-footer {
+  background: linear-gradient(180deg, var(--brown-deep) 0%, #170a06 100%);
+  color: #e8d8be;
+  border-top: 4px solid var(--gold);
+}
+
+.saj-footer h5,
+.saj-footer h6 {
+  color: var(--gold-bright);
+}
+
+.saj-footer a {
+  color: #e8d8be;
+}
+
+.saj-footer a:hover {
+  color: var(--gold-bright);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+  .hero-frame img {
+    height: 280px;
+  }
+
+  .jewelry-img-wrap {
+    height: 220px;
+  }
+}

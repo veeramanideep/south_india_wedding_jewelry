@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found — Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="py-5 text-center">
+  <div class="container py-5">
+    <h1 class="display-3 fw-bold" style="color: var(--maroon);">404</h1>
+    <h3 class="mb-3">Jewellery Page Not Found</h3>
+    <p class="text-muted mb-4">The heirloom piece or page you requested could not be located.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-maroon px-4">Return Home</a>
+  </div>
+</section>
+{% endblock %}

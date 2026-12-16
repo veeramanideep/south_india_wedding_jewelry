@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Sri Anandha Jewellers — South Indian Wedding Jewellery{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Top Heritage Announcement Strip -->
+  <div class="announcement-bar py-2 text-center px-3">
+    <div class="container">
+      <span>
+        <i class="bi bi-stars me-1 text-warning"></i>
+        Take the <strong>South Indian Heritage Jewellery Quiz</strong> &amp; score 7/10 to unlock
+        <strong>BRIDE10</strong> for <strong>10% OFF</strong> your Muhurtham trousseau!
+      </span>
+    </div>
+  </div>
+
+  <!-- Primary Navigation Bar -->
+  <nav class="navbar navbar-expand-lg saj-navbar sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand brand-mark" href="{{ url_for('index') }}">
+        <span class="brand-crest">SA</span>
+        <span>
+          <span class="brand-title d-block">Sri Anandha Jewellers</span>
+          <span class="brand-subtitle">Heritage Bridal Gold &bull; Est. 1968</span>
+        </span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint in ['collections', 'product_detail'] %}active{% endif %}" href="{{ url_for('collections') }}">Collections</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'wishlist' %}active{% endif %}" href="{{ url_for('wishlist') }}">
+              <i class="bi bi-heart me-1"></i>Wishlist
+              {% if wishlist_count > 0 %}
+                <span class="badge rounded-pill nav-badge-gold ms-1">{{ wishlist_count }}</span>
+              {% endif %}
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint in ['cart', 'checkout'] %}active{% endif %}" href="{{ url_for('cart') }}">
+              <i class="bi bi-bag me-1"></i>Shopping Cart
+              {% if cart_count > 0 %}
+                <span class="badge rounded-pill nav-badge-gold ms-1">{{ cart_count }}</span>
+              {% endif %}
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'quiz' %}active{% endif %}" href="{{ url_for('quiz') }}">
+              <i class="bi bi-award me-1"></i>Jewelry Quiz
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+              <i class="bi bi-person-circle me-1"></i>User Dashboard
+            </a>
+          </li>
+
+          {% if current_user %}
+            <li class="nav-item dropdown ms-lg-2">
+              <a class="btn btn-sm btn-outline-maroon dropdown-toggle px-3" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                {{ current_user.name.split(' ')[0] }}
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border-warning-subtle">
+                <li><a class="dropdown-item" href="{{ url_for('dashboard') }}"><i class="bi bi-speedometer2 me-2"></i>My Dashboard</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('wishlist') }}"><i class="bi bi-heart me-2"></i>Saved Wishlist</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('cart') }}"><i class="bi bi-bag me-2"></i>Shopping Cart</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+              </ul>
+            </li>
+          {% else %}
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-sm btn-maroon px-3" href="{{ url_for('login') }}">Login / Register</a>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  <div class="container mt-3">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show auto-dismiss shadow-sm" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-grow-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="saj-footer pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <h5 class="mb-3">Sri Anandha Jewellers</h5>
+          <p class="small opacity-75">
+            Celebrating South Indian bridal traditions since 1968 with BIS-hallmarked 22K
+            temple jewellery, Nakshi harams, Kasu Mala, and bespoke Muhurtham collections.
+          </p>
+          <p class="small mb-0"><i class="bi bi-geo-alt-fill text-warning me-2"></i>T. Nagar &amp; Mylapore Flagship, Chennai, Tamil Nadu</p>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h6 class="mb-3">Explore</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('collections') }}">Collections</a></li>
+            <li><a href="{{ url_for('quiz') }}">Jewelry Quiz</a></li>
+            <li><a href="{{ url_for('wishlist') }}">Wishlist</a></li>
+            <li><a href="{{ url_for('cart') }}">Shopping Cart</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h6 class="mb-3">Bridal Categories</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="{{ url_for('collections', category='Temple Jewellery') }}">Temple Jewellery</a></li>
+            <li><a href="{{ url_for('collections', category='Bridal Haram') }}">Bridal Haram</a></li>
+            <li><a href="{{ url_for('collections', category='Vaddanam (Waist Belt)') }}">Vaddanam (Waist Belt)</a></li>
+            <li><a href="{{ url_for('collections', category='Kasu Mala') }}">Kasu Mala</a></li>
+            <li><a href="{{ url_for('collections', category='Bridal Sets') }}">Bridal Sets</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h6 class="mb-3">Customer &amp; Portal</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            {% if current_user %}
+              <li><a href="{{ url_for('dashboard') }}">User Dashboard</a></li>
+              <li><a href="{{ url_for('logout') }}">Sign Out</a></li>
+            {% else %}
+              <li><a href="{{ url_for('login') }}">Customer Login</a></li>
+              <li><a href="{{ url_for('register') }}">Create Account</a></li>
+            {% endif %}
+            <li>
+              <a href="{{ url_for('admin_dashboard' if is_admin else 'admin_login') }}">
+                <i class="bi bi-shield-lock me-1"></i>Admin Console
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="border-secondary my-4 opacity-50">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small opacity-75 gap-2">
+        <span>&copy; {{ current_year }} Sri Anandha Jewellers. All rights reserved.</span>
+        <span>Demo Cloud Commerce Platform &bull; Powered by Flask, Amazon EC2 &amp; DynamoDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#64151f"/>
+      <stop offset="65%" stop-color="#2c0b0f"/>
+      <stop offset="100%" stop-color="#170607"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0ad"/>
+      <stop offset="45%" stop-color="#d4a02e"/>
+      <stop offset="100%" stop-color="#855a10"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff6b81"/>
+      <stop offset="55%" stop-color="#a30b24"/>
+      <stop offset="100%" stop-color="#4e020e"/>
+    </radialGradient>
+    <radialGradient id="emerald" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#6ce89f"/>
+      <stop offset="55%" stop-color="#0d7a3c"/>
+      <stop offset="100%" stop-color="#043f1d"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="400" r="335" fill="none" stroke="#d4a02e" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Peacock (Mayura) Gold Necklace -->
+  <path d="M200,190 C200,440 290,525 400,525 C510,525 600,440 600,190" fill="none" stroke="url(#gold)" stroke-width="22"/>
+  <!-- Twin Peacock Motifs -->
+  <ellipse cx="320" cy="490" rx="45" ry="30" transform="rotate(-20 320 490)" fill="url(#gold)" stroke="#684308" stroke-width="3"/>
+  <ellipse cx="480" cy="490" rx="45" ry="30" transform="rotate(20 480 490)" fill="url(#gold)" stroke="#684308" stroke-width="3"/>
+  <circle cx="315" cy="488" r="12" fill="url(#emerald)" stroke="#fff0ad" stroke-width="2"/>
+  <circle cx="485" cy="488" r="12" fill="url(#emerald)" stroke="#fff0ad" stroke-width="2"/>
+  <!-- Central Pendant -->
+  <path d="M350,515 L450,515 L430,615 Q400,645 370,615 Z" fill="url(#gold)" stroke="#684308" stroke-width="4"/>
+  <circle cx="400" cy="558" r="22" fill="url(#ruby)" stroke="#fff0ad" stroke-width="3"/>
+  <g fill="#fdf5e6" stroke="#c9b89e" stroke-width="1.5">
+    <circle cx="370" cy="642" r="9"/><circle cx="400" cy="656" r="11"/><circle cx="430" cy="642" r="9"/>
+  </g>
+</svg>

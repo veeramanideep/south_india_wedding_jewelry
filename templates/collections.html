@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Collections — Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">South Indian Bridal Trousseau</div>
+      <h2>Jewellery Collections</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <!-- Search, Category Filter & Price Sort Bar -->
+    <div class="surface-card p-4 mb-4">
+      <form method="GET" action="{{ url_for('collections') }}" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label for="searchInput" class="form-label fw-semibold small text-uppercase">Search Jewellery</label>
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" id="searchInput" name="q" value="{{ search_query }}" class="form-control border-start-0" placeholder="Search by name, motif, or ID...">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label for="categorySelect" class="form-label fw-semibold small text-uppercase">Category</label>
+          <select id="categorySelect" name="category" class="form-select">
+            <option value="All" {% if selected_category.lower() == 'all' %}selected{% endif %}>All 12 Bridal Categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat }}" {% if selected_category.lower() == cat.lower() %}selected{% endif %}>{{ cat }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label for="sortSelect" class="form-label fw-semibold small text-uppercase">Sort By Price</label>
+          <select id="sortSelect" name="sort" class="form-select">
+            <option value="default" {% if sort_by == 'default' %}selected{% endif %}>Featured Order</option>
+            <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+            <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+          <button type="submit" class="btn btn-maroon flex-grow-1">Apply</button>
+          <a href="{{ url_for('collections') }}" class="btn btn-outline-maroon">Reset</a>
+        </div>
+      </form>
+
+      <!-- Category Filter Buttons -->
+      <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+        <a href="{{ url_for('collections', category='All', q=search_query, sort=sort_by) }}" class="badge rounded-pill text-decoration-none px-3 py-2 category-filter-pill {% if selected_category.lower() == 'all' %}active{% endif %}">
+          All
+        </a>
+        {% for cat in categories %}
+          <a href="{{ url_for('collections', category=cat, q=search_query, sort=sort_by) }}" class="badge rounded-pill text-decoration-none px-3 py-2 category-filter-pill {% if selected_category.lower() == cat.lower() %}active{% endif %}">
+            {{ cat }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+      <p class="mb-0 text-muted small">
+        Showing <strong>{{ products | length }}</strong> heirloom piece(s)
+        {% if selected_category.lower() != 'all' %} in <strong>{{ selected_category }}</strong>{% endif %}
+        {% if search_query %} matching "<strong>{{ search_query }}</strong>"{% endif %}
+      </p>
+      {% if sort_by != 'default' %}
+        <span class="badge bg-warning-subtle text-dark border border-warning-subtle">
+          Sorted: {{ 'Price Low to High' if sort_by == 'price_asc' else 'Price High to Low' }}
+        </span>
+      {% endif %}
+    </div>
+
+    <!-- Product Grid -->
+    {% if products %}
+      <div class="row g-4">
+        {% for product in products %}
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+            <div class="jewelry-card">
+              <a href="{{ url_for('product_detail', product_id=product.product_id) }}" class="jewelry-img-wrap d-block">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                <span class="category-pill">{{ product.category }}</span>
+                {% if product.stock > 0 %}
+                  <span class="stock-pill bg-success text-white">Stock: {{ product.stock }}</span>
+                {% else %}
+                  <span class="stock-pill bg-danger text-white">Out of Stock</span>
+                {% endif %}
+              </a>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <small class="text-muted mb-1">{{ product.product_id }}</small>
+                <h5 class="fs-6 fw-bold mb-1">
+                  <a href="{{ url_for('product_detail', product_id=product.product_id) }}" class="text-decoration-none text-dark">
+                    {{ product.name }}
+                  </a>
+                </h5>
+                <p class="small text-muted flex-grow-1 mb-3">{{ product.description[:95] }}...</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <div class="price-tag mb-0">{{ product.price | inr }}</div>
+                  <a href="{{ url_for('product_detail', product_id=product.product_id) }}" class="small fw-semibold">Details &rarr;</a>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <form action="{{ url_for('add_to_cart', product_id=product.product_id) }}" method="POST" class="flex-grow-1">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn btn-sm btn-maroon w-100" {% if product.stock <= 0 %}disabled{% endif %}>
+                      <i class="bi bi-bag-plus me-1"></i>Add to Cart
+                    </button>
+                  </form>
+                  {% if product.product_id in wishlist_ids %}
+                    <form action="{{ url_for('remove_from_wishlist', product_id=product.product_id) }}" method="POST">
+                      <button type="submit" class="btn btn-sm btn-danger" title="Remove from Wishlist">
+                        <i class="bi bi-heart-fill"></i>
+                      </button>
+                    </form>
+                  {% else %}
+                    <form action="{{ url_for('add_to_wishlist', product_id=product.product_id) }}" method="POST">
+                      <button type="submit" class="btn btn-sm btn-outline-maroon" title="Save to Wishlist">
+                        <i class="bi bi-heart"></i>
+                      </button>
+                    </form>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="surface-cream p-5 text-center">
+        <i class="bi bi-gem fs-1 text-warning d-block mb-3"></i>
+        <h4>No matching jewellery found</h4>
+        <p class="text-muted">Try clearing your search filter or exploring another South Indian bridal category.</p>
+        <a href="{{ url_for('collections') }}" class="btn btn-maroon">Browse Full Collection</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

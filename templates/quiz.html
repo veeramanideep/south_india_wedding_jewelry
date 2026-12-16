@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}South Indian Jewellery Quiz — Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Heritage Trivia &amp; Rewards</div>
+      <h2>South Indian Bridal Jewellery Quiz</h2>
+      <div class="gold-divider"></div>
+      <p class="text-muted mt-3 mb-0">
+        Answer all 10 questions. Score <strong>7/10 or higher</strong> to unlock your exclusive
+        <strong>BRIDE10 (10% OFF)</strong> coupon!
+      </p>
+    </div>
+
+    {% if result %}
+      <div class="surface-card p-4 p-lg-5 mb-5 border-2 {% if result.passed %}border-success{% else %}border-warning{% endif %}">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="badge {% if result.passed %}bg-success{% else %}bg-warning text-dark{% endif %} mb-2 px-3 py-2">
+              {% if result.passed %}Quiz Passed!{% else %}Keep Exploring{% endif %}
+            </span>
+            <h3 class="mb-2">Your Score: {{ result.score }} / {{ result.total }}</h3>
+            <p class="mb-3">{{ result.coupon_message }}</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{{ url_for('dashboard') }}" class="btn btn-maroon">View User Dashboard</a>
+              <a href="{{ url_for('collections') }}" class="btn btn-gold">Shop With Your Account</a>
+            </div>
+          </div>
+          {% if result.passed and user and user.coupon and user.coupon.code %}
+            <div class="col-lg-4 text-center">
+              <div class="coupon-ticket">
+                <div class="small text-uppercase fw-bold text-muted">Your Bridal Coupon</div>
+                <div class="coupon-code-badge my-2">{{ user.coupon.code }}</div>
+                <div class="fw-bold">{{ user.coupon.discount_percent }}% OFF &bull; Status: {{ user.coupon.status | upper }}</div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <hr class="my-4">
+        <h5 class="mb-3">Answer Review</h5>
+        <div class="row g-3">
+          {% for item in result.breakdown %}
+            <div class="col-md-6">
+              <div class="p-3 rounded-3 border {% if item.is_correct %}bg-success-subtle border-success-subtle{% else %}bg-danger-subtle border-danger-subtle{% endif %} h-100">
+                <div class="small fw-bold text-uppercase mb-1">{{ loop.index }}. {{ item.topic }}</div>
+                <div class="fw-semibold mb-2">{{ item.question }}</div>
+                <div class="small mb-1">
+                  <strong>Your Answer:</strong> {{ item.chosen_text }}
+                  {% if item.is_correct %}
+                    <i class="bi bi-check-circle-fill text-success ms-1"></i>
+                  {% else %}
+                    <i class="bi bi-x-circle-fill text-danger ms-1"></i>
+                  {% endif %}
+                </div>
+                {% if not item.is_correct %}
+                  <div class="small text-success-emphasis mb-1"><strong>Correct Answer:</strong> {{ item.correct_text }}</div>
+                {% endif %}
+                <div class="small text-muted">{{ item.explanation }}</div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Quiz Status & Progress -->
+    <div class="surface-cream p-3 p-md-4 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <span class="fw-bold">Quiz Completion</span>
+        <span id="quizProgressText" class="small fw-semibold text-muted">0 of 10 answered</span>
+      </div>
+      <div class="progress" style="height: 10px;">
+        <div id="quizProgressBar" class="progress-bar bg-warning" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+
+    <form id="heritageQuizForm" method="POST" action="{{ url_for('quiz') }}">
+      {% for q in questions %}
+        <div class="quiz-question-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-warning-subtle text-dark border border-warning-subtle">Question {{ loop.index }} of {{ questions | length }}</span>
+            <span class="small fw-semibold text-muted">{{ q.topic }}</span>
+          </div>
+          <h5 class="mb-3">{{ q.question }}</h5>
+          <div class="row g-2">
+            {% set q_idx = q.id %}
+            {% for opt in q.options %}
+              <div class="col-md-6">
+                <label class="quiz-option-label">
+                  <input
+                    type="radio"
+                    name="{{ q_idx }}"
+                    value="{{ loop.index0 }}"
+                    class="form-check-input quiz-option-input mt-0"
+                    {% if selected_answers.get(q_idx) == loop.index0 %}checked{% endif %}
+                    required
+                  >
+                  <span class="quiz-option-text">{{ opt }}</span>
+                </label>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-maroon btn-lg px-5">
+          <i class="bi bi-check2-circle me-2"></i>Submit Quiz Answers
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

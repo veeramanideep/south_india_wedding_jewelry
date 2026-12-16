@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-5">
+        <div class="surface-card p-4 p-md-5 border-top border-4 border-warning">
+          <div class="text-center mb-4">
+            <span class="brand-crest mx-auto mb-3"><i class="bi bi-shield-lock"></i></span>
+            <h2 class="h3 mb-1">Admin Console Sign In</h2>
+            <p class="text-muted small">Restricted to authorized Sri Anandha Jewellers administrators.</p>
+          </div>
+
+          <form method="POST" action="{{ url_for('admin_login') }}">
+            <div class="mb-3">
+              <label for="adminEmail" class="form-label fw-semibold">Admin Email</label>
+              <input type="email" id="adminEmail" name="email" class="form-control form-control-lg" placeholder="admin@srianandhajewellers.com" required>
+            </div>
+            <div class="mb-4">
+              <label for="adminPassword" class="form-label fw-semibold">Admin Password</label>
+              <input type="password" id="adminPassword" name="password" class="form-control form-control-lg" required>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-maroon btn-lg">Access Admin Dashboard</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

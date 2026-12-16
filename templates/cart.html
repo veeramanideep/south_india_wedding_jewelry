@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Shopping Cart — Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Trousseau Bag</div>
+      <h2>Shopping Cart</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    {% if summary["items"] %}
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="surface-card p-3 p-md-4">
+            {% for entry in summary["items"] %}
+              {% set p = entry["product"] %}
+              <div class="row align-items-center g-3 py-3 {% if not loop.last %}border-bottom{% endif %}">
+                <div class="col-4 col-sm-3">
+                  <a href="{{ url_for('product_detail', product_id=p.product_id) }}">
+                    <img src="{{ p.image_url }}" alt="{{ p.name }}" class="img-fluid rounded-3 border" style="height: 100px; width: 100%; object-fit: cover;">
+                  </a>
+                </div>
+                <div class="col-8 col-sm-5">
+                  <span class="badge bg-warning-subtle text-dark border border-warning-subtle mb-1">{{ p.category }}</span>
+                  <h5 class="fs-6 fw-bold mb-1">
+                    <a href="{{ url_for('product_detail', product_id=p.product_id) }}" class="text-dark">{{ p.name }}</a>
+                  </h5>
+                  <div class="small text-muted">Unit Price: {{ p.price | inr }}</div>
+                  {% if not entry["in_stock"] %}
+                    <div class="small text-danger fw-semibold mt-1">Only {{ entry["available_stock"] }} available in stock</div>
+                  {% endif %}
+                </div>
+                <div class="col-7 col-sm-2">
+                  <div class="d-flex align-items-center gap-1">
+                    <form action="{{ url_for('update_cart_item', product_id=p.product_id) }}" method="POST">
+                      <input type="hidden" name="action" value="decrease">
+                      <button type="submit" class="btn btn-sm btn-outline-maroon">-</button>
+                    </form>
+                    <span class="px-2 fw-bold">{{ entry["quantity"] }}</span>
+                    <form action="{{ url_for('update_cart_item', product_id=p.product_id) }}" method="POST">
+                      <input type="hidden" name="action" value="increase">
+                      <button type="submit" class="btn btn-sm btn-outline-maroon">+</button>
+                    </form>
+                  </div>
+                </div>
+                <div class="col-5 col-sm-2 text-end">
+                  <div class="fw-bold mb-2" style="color: var(--maroon);">{{ entry["line_total"] | inr }}</div>
+                  <form action="{{ url_for('remove_from_cart', product_id=p.product_id) }}" method="POST">
+                    <button type="submit" class="btn btn-sm btn-link text-danger p-0">Remove</button>
+                  </form>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="surface-card p-4">
+            <h4 class="mb-3">Order Summary</h4>
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Items ({{ summary["total_qty"] }})</span>
+              <span class="fw-semibold">{{ summary["subtotal"] | inr }}</span>
+            </div>
+
+            {% if summary["coupon_active"] %}
+              <div class="d-flex justify-content-between mb-2 text-success">
+                <span>Coupon <strong>{{ summary["coupon"]["code"] }}</strong> ({{ summary["discount_percent"] }}% OFF)</span>
+                <span class="fw-semibold">-{{ summary["discount_amount"] | inr }}</span>
+              </div>
+            {% else %}
+              <div class="surface-cream p-3 mb-3 small">
+                <i class="bi bi-award text-warning me-1"></i>
+                {% if summary["coupon"] and summary["coupon"].get("status") == "used" %}
+                  Coupon <strong>BRIDE10</strong> has already been redeemed on a previous order.
+                {% else %}
+                  Want <strong>10% OFF</strong>? <a href="{{ url_for('quiz') }}" class="fw-bold">Take the Jewellery Quiz</a> and score 7/10 to unlock <strong>BRIDE10</strong>!
+                {% endif %}
+              </div>
+            {% endif %}
+
+            <div class="d-flex justify-content-between mb-2">
+              <span class="text-muted">Insured Delivery</span>
+              <span class="text-success fw-semibold">Complimentary</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <span class="fs-5 fw-bold">Total Payable</span>
+              <span class="fs-4 fw-bold" style="color: var(--maroon); font-family: 'Playfair Display', serif;">
+                {{ summary["final_total"] | inr }}
+              </span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <a href="{{ url_for('checkout') }}" class="btn btn-maroon btn-lg">
+                Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+              <a href="{{ url_for('collections') }}" class="btn btn-outline-maroon">Continue Exploring</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="surface-card p-5 text-center">
+        <i class="bi bi-bag fs-1 text-warning d-block mb-3"></i>
+        <h4>Your Shopping Cart is Empty</h4>
+        <p class="text-muted mb-4">Add exquisite South Indian bridal ornaments to begin your order.</p>
+        <a href="{{ url_for('collections') }}" class="btn btn-maroon px-4">Explore Collections</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

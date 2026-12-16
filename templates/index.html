@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% block title %}Sri Anandha Jewellers — Sacred South Indian Wedding Jewellery{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<section class="hero-section py-5">
+  <img src="{{ url_for('static', filename='images/hero_bridal.jpg') }}" alt="South Indian Bride wearing 22K gold temple jewellery" class="hero-bg-image">
+  <div class="container hero-content py-lg-4">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-6">
+        <span class="hero-eyebrow mb-3">Sri Anandha Jewellers &bull; Muhurtham Bridal Collection 2026</span>
+        <h1 class="hero-title mb-3">
+          Timeless <span>22K Temple Gold</span> for Sacred Weddings
+        </h1>
+        <p class="lead text-light opacity-90 mb-4">
+          Discover heirloom South Indian bridal jewellery handcrafted by master Vishwakarma artisans—from
+          Kemp Mahalakshmi necklaces and layered Nakshi harams to auspicious Kasu Malas and Padmavathi Vaddanams.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{{ url_for('collections') }}" class="btn btn-gold btn-lg px-4">
+            <i class="bi bi-gem me-2"></i>Explore Collection
+          </a>
+          <a href="{{ url_for('quiz') }}" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-award me-2"></i>Win BRIDE10 Coupon
+          </a>
+        </div>
+        <div class="row g-3 mt-4 pt-2 border-top border-warning border-opacity-25">
+          <div class="col-4">
+            <div class="fw-bold text-warning">916 BIS</div>
+            <small class="text-light opacity-75">22K Hallmarked</small>
+          </div>
+          <div class="col-4">
+            <div class="fw-bold text-warning">12+ Categories</div>
+            <small class="text-light opacity-75">Bridal Classics</small>
+          </div>
+          <div class="col-4">
+            <div class="fw-bold text-warning">10% OFF</div>
+            <small class="text-light opacity-75">Via Heritage Quiz</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-frame">
+          <img src="{{ url_for('static', filename='images/hero_bridal.jpg') }}" alt="Sri Anandha Jewellers Bridal Showcase">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Jewellery -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Curated Masterpieces</div>
+      <h2>Featured Bridal Jewellery</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    {% if featured_products %}
+      <div class="row g-4">
+        {% for product in featured_products %}
+          <div class="col-sm-6 col-lg-3">
+            <div class="jewelry-card">
+              <a href="{{ url_for('product_detail', product_id=product.product_id) }}" class="jewelry-img-wrap d-block">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                <span class="category-pill">{{ product.category }}</span>
+              </a>
+              <div class="p-3 d-flex flex-column flex-grow-1">
+                <h5 class="fs-6 fw-bold mb-1">
+                  <a href="{{ url_for('product_detail', product_id=product.product_id) }}" class="text-decoration-none text-dark">
+                    {{ product.name }}
+                  </a>
+                </h5>
+                <p class="small text-muted mb-3 flex-grow-1">{{ product.description[:88] }}...</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="price-tag">{{ product.price | inr }}</span>
+                  {% if product.stock > 0 %}
+                    <span class="badge bg-success-subtle text-success border border-success-subtle">In Stock ({{ product.stock }})</span>
+                  {% else %}
+                    <span class="badge bg-danger-subtle text-danger">Out of Stock</span>
+                  {% endif %}
+                </div>
+                <div class="d-grid gap-2">
+                  <a href="{{ url_for('product_detail', product_id=product.product_id) }}" class="btn btn-sm btn-outline-maroon">
+                    View Details
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="surface-cream p-4 text-center">
+        <p class="mb-0">No products found in DynamoDB yet. Run <code>python scripts/create_tables.py</code> to seed the catalog.</p>
+      </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+      <a href="{{ url_for('collections') }}" class="btn btn-maroon px-4">
+        View All 12 Bridal Categories <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Categories -->
+<section class="py-5 bg-white border-top border-bottom border-warning-subtle">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Signature Silversmith &amp; Gold Craft</div>
+      <h2>Popular Bridal Categories</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="row g-4">
+      {% for cat in category_highlights %}
+        <div class="col-md-6 col-lg-4">
+          <a href="{{ url_for('collections', category=cat.name) }}" class="category-card">
+            <img src="{{ cat.image }}" alt="{{ cat.name }}">
+            <div class="category-overlay">
+              <h5>{{ cat.name }}</h5>
+              <p>{{ cat.subtitle }} &rarr;</p>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Special Wedding Collections -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Muhurtham &amp; Reception Suites</div>
+      <h2>Special Wedding Collections</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="row g-4">
+      {% for item in special_collections %}
+        <div class="col-md-6 col-lg-3">
+          <div class="jewelry-card">
+            <a href="{{ url_for('product_detail', product_id=item.product_id) }}" class="jewelry-img-wrap d-block">
+              <img src="{{ item.image_url }}" alt="{{ item.name }}">
+              <span class="category-pill">{{ item.category }}</span>
+            </a>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h5 class="fs-6 fw-bold mb-1">{{ item.name }}</h5>
+              <div class="price-tag mb-2">{{ item.price | inr }}</div>
+              <p class="small text-muted flex-grow-1 mb-3">{{ item.description[:82] }}...</p>
+              <form action="{{ url_for('add_to_cart', product_id=item.product_id) }}" method="POST" class="d-grid">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="btn btn-sm btn-maroon" {% if item.stock <= 0 %}disabled{% endif %}>
+                  <i class="bi bi-bag-plus me-1"></i>Add to Cart
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Jewelry Quiz Promotional Banner -->
+<section class="py-4">
+  <div class="container">
+    <div class="quiz-promo-banner p-4 p-lg-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="badge bg-warning text-dark mb-2 px-3 py-2">Bridal Heritage Challenge</span>
+          <h2 class="mb-2">Test Your South Indian Jewellery Wisdom &amp; Unlock 10% OFF</h2>
+          <p class="mb-3 opacity-90">
+            Answer 10 curated questions about Temple Jewellery, Kasu Mala, Bridal Harams, Vaddanam, and Nakshi craft.
+            Score <strong>7/10 or higher</strong> to automatically earn your exclusive bridal discount coupon.
+          </p>
+          <a href="{{ url_for('quiz') }}" class="btn btn-gold btn-lg px-4">
+            <i class="bi bi-patch-check me-2"></i>Start Jewelry Quiz Now
+          </a>
+        </div>
+        <div class="col-lg-4 text-center">
+          <div class="coupon-ticket">
+            <div class="small text-uppercase fw-bold text-muted mb-1">Reward Coupon</div>
+            <div class="coupon-code-badge mb-2">BRIDE10</div>
+            <div class="fw-bold">10% Instant Savings</div>
+            <small class="text-muted">Saved automatically to your profile</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Benefits Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">The Sri Anandha Promise</div>
+      <h2>Why Brides Trust Us</h2>
+      <div class="gold-divider"></div>
+    </div>
+
+    <div class="row g-4 text-center">
+      <div class="col-md-6 col-lg-3">
+        <div class="surface-card p-4 h-100">
+          <div class="benefit-icon"><i class="bi bi-patch-check-fill"></i></div>
+          <h5 class="fs-5">916 BIS Hallmarked</h5>
+          <p class="small text-muted mb-0">Every bridal ornament is crafted in certified 22K gold purity with transparent craftsmanship.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="surface-card p-4 h-100">
+          <div class="benefit-icon"><i class="bi bi-flower1"></i></div>
+          <h5 class="fs-5">Heritage Karigari</h5>
+          <p class="small text-muted mb-0">Authentic Chola temple embossing, Kemp cabochons, and hand-chiseled Nakshi artistry.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="surface-card p-4 h-100">
+          <div class="benefit-icon"><i class="bi bi-shield-check"></i></div>
+          <h5 class="fs-5">Insured Delivery</h5>
+          <p class="small text-muted mb-0">Tamper-evident ceremonial velvet packaging with full transit insurance across India.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="surface-card p-4 h-100">
+          <div class="benefit-icon"><i class="bi bi-heart-fill"></i></div>
+          <h5 class="fs-5">Trousseau Wishlist</h5>
+          <p class="small text-muted mb-0">Save favourite wedding pieces, earn BRIDE10 rewards, and track orders in one place.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

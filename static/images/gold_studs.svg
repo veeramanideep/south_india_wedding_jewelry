@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#64151f"/>
+      <stop offset="65%" stop-color="#2c0b0f"/>
+      <stop offset="100%" stop-color="#170607"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0ad"/>
+      <stop offset="45%" stop-color="#d4a02e"/>
+      <stop offset="100%" stop-color="#855a10"/>
+    </linearGradient>
+    <radialGradient id="ruby" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ff6b81"/>
+      <stop offset="55%" stop-color="#a30b24"/>
+      <stop offset="100%" stop-color="#4e020e"/>
+    </radialGradient>
+    <radialGradient id="emerald" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#6ce89f"/>
+      <stop offset="55%" stop-color="#0d7a3c"/>
+      <stop offset="100%" stop-color="#043f1d"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="400" r="335" fill="none" stroke="#d4a02e" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Traditional 22K Gold Kemp Floral Studs -->
+  <g transform="translate(270,400)">
+    <circle cx="0" cy="0" r="95" fill="url(#gold)" stroke="#684308" stroke-width="4"/>
+    <g fill="url(#ruby)" stroke="#fff0ad" stroke-width="2">
+      <circle cx="0" cy="-52" r="18"/><circle cx="45" cy="-26" r="18"/><circle cx="45" cy="26" r="18"/>
+      <circle cx="0" cy="52" r="18"/><circle cx="-45" cy="26" r="18"/><circle cx="-45" cy="-26" r="18"/>
+    </g>
+    <circle cx="0" cy="0" r="24" fill="url(#emerald)" stroke="#fff0ad" stroke-width="3"/>
+  </g>
+  <g transform="translate(530,400)">
+    <circle cx="0" cy="0" r="95" fill="url(#gold)" stroke="#684308" stroke-width="4"/>
+    <g fill="url(#ruby)" stroke="#fff0ad" stroke-width="2">
+      <circle cx="0" cy="-52" r="18"/><circle cx="45" cy="-26" r="18"/><circle cx="45" cy="26" r="18"/>
+      <circle cx="0" cy="52" r="18"/><circle cx="-45" cy="26" r="18"/><circle cx="-45" cy="-26" r="18"/>
+    </g>
+    <circle cx="0" cy="0" r="24" fill="url(#emerald)" stroke="#fff0ad" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Register — Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-5">
+        <div class="surface-card p-4 p-md-5">
+          <div class="text-center mb-4">
+            <span class="brand-crest mx-auto mb-3">SA</span>
+            <h2 class="h3 mb-1">Create Bridal Account</h2>
+            <p class="text-muted small">Join Sri Anandha Jewellers to curate your wedding trousseau.</p>
+          </div>
+
+          <form id="registerForm" method="POST" action="{{ url_for('register') }}">
+            <div class="mb-3">
+              <label for="regName" class="form-label fw-semibold">Full Name</label>
+              <input type="text" id="regName" name="name" value="{{ form_name }}" class="form-control" placeholder="e.g. Meenakshi Sundaram" minlength="2" required>
+            </div>
+            <div class="mb-3">
+              <label for="regEmail" class="form-label fw-semibold">Email Address</label>
+              <input type="email" id="regEmail" name="email" value="{{ form_email }}" class="form-control" placeholder="meenakshi@example.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="regPassword" class="form-label fw-semibold">Password</label>
+              <input type="password" id="regPassword" name="password" class="form-control" minlength="6" placeholder="Minimum 6 characters" required>
+            </div>
+            <div class="mb-4">
+              <label for="regConfirmPassword" class="form-label fw-semibold">Confirm Password</label>
+              <input type="password" id="regConfirmPassword" name="confirm_password" class="form-control" minlength="6" placeholder="Re-enter password" required>
+            </div>
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-maroon btn-lg">Create Account</button>
+            </div>
+          </form>
+
+          <hr class="my-4">
+          <div class="text-center small">
+            Already have an account?
+            <a href="{{ url_for('login') }}" class="fw-bold">Sign In Here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

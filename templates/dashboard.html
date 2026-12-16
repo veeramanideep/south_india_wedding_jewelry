@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard — Sri Anandha Jewellers{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+      <div>
+        <span class="badge bg-warning-subtle text-dark border border-warning mb-2">Customer Account</span>
+        <h2 class="mb-0">Welcome, {{ user.name }}</h2>
+        <p class="text-muted mb-0 small"><i class="bi bi-envelope me-1"></i>{{ user.email }}</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('collections') }}" class="btn btn-maroon"><i class="bi bi-gem me-1"></i>Explore Jewellery</a>
+        <a href="{{ url_for('quiz') }}" class="btn btn-gold"><i class="bi bi-award me-1"></i>Jewellery Quiz</a>
+      </div>
+    </div>
+
+    <!-- Summary Metrics -->
+    <div class="row g-4 mb-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="small text-muted text-uppercase fw-bold mb-1">Wishlist Products</div>
+          <div class="stat-value">{{ (user.wishlist or []) | length }}</div>
+          <a href="{{ url_for('wishlist') }}" class="small fw-semibold">View Wishlist &rarr;</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="small text-muted text-uppercase fw-bold mb-1">Shopping Cart Count</div>
+          <div class="stat-value">{{ cart_summary.total_qty }}</div>
+          <a href="{{ url_for('cart') }}" class="small fw-semibold">Open Cart &rarr;</a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="small text-muted text-uppercase fw-bold mb-1">Orders Placed</div>
+          <div class="stat-value">{{ orders | length }}</div>
+          <span class="small text-muted">Saved in DynamoDB</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="stat-card">
+          <div class="small text-muted text-uppercase fw-bold mb-1">Heritage Quiz Score</div>
+          <div class="stat-value">
+            {% if user.quiz_score is not none %}{{ user.quiz_score }}/10{% else %}—{% endif %}
+          </div>
+          <a href="{{ url_for('quiz') }}" class="small fw-semibold">
+            {% if user.quiz_score is not none %}Retake Quiz &rarr;{% else %}Take Quiz Now &rarr;{% endif %}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prominent Coupon Section -->
+    {% set coupon = user.coupon or {} %}
+    <div class="surface-card p-4 mb-5 border-2 {% if coupon.get('status') == 'active' %}border-warning{% endif %}">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h4 class="mb-2"><i class="bi bi-ticket-perforated-fill text-warning me-2"></i>Bridal Quiz Coupon Status</h4>
+          {% if coupon.get('code') == 'BRIDE10' %}
+            <p class="mb-2">
+              You earned the exclusive <strong>{{ coupon.get('code') }}</strong> coupon offering
+              <strong>{{ coupon.get('discount_percent', 10) }}% OFF</strong> on your bridal order.
+            </p>
+            <div class="d-flex flex-wrap gap-3 small">
+              <span><strong>Coupon Code:</strong> {{ coupon.get('code') }}</span>
+              <span><strong>Discount Percentage:</strong> {{ coupon.get('discount_percent', 10) }}%</span>
+              <span>
+                <strong>Coupon Status:</strong>
+                {% if coupon.get('status') == 'active' %}
+                  <span class="badge bg-success">ACTIVE</span>
+                {% else %}
+                  <span class="badge bg-secondary">{{ coupon.get('status', 'used') | upper }}</span>
+                {% endif %}
+              </span>
+            </div>
+          {% else %}
+            <p class="text-muted mb-3">
+              You have not earned a bridal coupon yet. Score <strong>7/10 or higher</strong> in our South Indian
+              Jewellery Quiz to unlock <strong>BRIDE10</strong> for <strong>10% OFF</strong>!
+            </p>
+            <a href="{{ url_for('quiz') }}" class="btn btn-gold">Take Jewellery Quiz</a>
+          {% endif %}
+        </div>
+
+        <div class="col-lg-5 text-center">
+          {% if coupon.get('code') == 'BRIDE10' %}
+            <div class="coupon-ticket">
+              <div class="small text-uppercase fw-bold text-muted">
+                {% if coupon.get('status') == 'active' %}Active Bridal Privilege{% else %}Redeemed Bridal Privilege{% endif %}
+              </div>
+              <div class="coupon-code-badge my-2">{{ coupon.get('code') }}</div>
+              <div class="fw-bold">{{ coupon.get('discount_percent', 10) }}% Instant Discount</div>
+              <small class="text-muted">
+                {% if coupon.get('status') == 'active' %}
+                  Automatically applied in your Shopping Cart &amp; Checkout
+                {% else %}
+                  Applied on Order {{ coupon.get('order_id', '') }}
+                {% endif %}
+              </small>
+            </div>
+          {% else %}
+            <div class="surface-cream p-4">
+              <div class="fw-bold mb-1">Coupon Code: <span class="text-muted">Not Earned</span></div>
+              <div class="small text-muted">Discount: 0% &bull; Status: Locked</div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Order History -->
+    <div class="surface-card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0"><i class="bi bi-receipt me-2 text-warning"></i>Order History</h4>
+        <span class="small text-muted">{{ orders | length }} total order(s)</span>
+      </div>
+
+      {% if orders %}
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Subtotal</th>
+                <th>Discount</th>
+                <th>Total Paid (INR)</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in orders %}
+                <tr>
+                  <td class="fw-bold">{{ order.order_id }}</td>
+                  <td class="small text-muted">{{ order.created_at[:10] }}</td>
+                  <td class="small">
+                    {% for item in order.get('items', []) %}
+                      <div>{{ item.name }} &times; {{ item.quantity }}</div>
+                    {% endfor %}
+                  </td>
+                  <td>{{ order.subtotal | inr }}</td>
+                  <td class="text-success">-{{ order.discount | inr }}</td>
+                  <td class="fw-bold" style="color: var(--maroon);">{{ order.total | inr }}</td>
+                  <td>
+                    <span class="badge bg-warning-subtle text-dark border border-warning">{{ order.status }}</span>
+                  </td>
+                  <td class="text-end">
+                    <a href="{{ url_for('order_success', order_id=order.order_id) }}" class="btn btn-sm btn-outline-maroon">Receipt</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="surface-cream p-4 text-center">
+          <p class="mb-2 text-muted">You have not placed any orders yet.</p>
+          <a href="{{ url_for('collections') }}" class="btn btn-sm btn-maroon">Start Shopping</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
